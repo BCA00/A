@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C & Java Practical Programs</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #121a2d;
+  --panel2: #18233a;
+  --text: #edf2ff;
+  --muted: #9aa8c4;
+  --line: rgba(180, 198, 235, .14);
+  --accent: #8b9cff;
+  --accent2: #65dfc2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 8% -10%, rgba(100,120,255,.18), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgba(60,210,180,.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header {
+  padding: 34px 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.header-inner, main { width: min(1100px, calc(100% - 32px)); margin: auto; }
+.eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; }
+h1 { margin: 7px 0 5px; font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.04em; }
+.subtitle { color: var(--muted); margin: 0; }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin: 22px 0 0;
+}
+.tabs { display: flex; gap: 8px; }
+.tab, .search, .copy {
+  border: 1px solid var(--line); border-radius: 11px;
+  background: rgba(255,255,255,.045); color: var(--text);
+}
+.tab { padding: 9px 16px; cursor: pointer; font-weight: 650; }
+.tab.active { background: var(--accent); color: #10152b; border-color: transparent; }
+.search { padding: 10px 13px; min-width: min(260px, 100%); flex: 1; outline: none; }
+main { padding: 26px 0 56px; }
+.section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin: 4px 0 16px; }
+.section-heading h2 { margin:0; font-size:1.3rem; }
+.count { color:var(--muted); font-size:.85rem; }
+.program {
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  border: 1px solid var(--line); border-radius: 16px;
+  margin: 0 0 16px; overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0,0,0,.14);
+}
+.program-head {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding: 15px 17px; background: rgba(255,255,255,.025);
+  border-bottom: 1px solid var(--line);
+}
+.program-title { margin:0; font-size:1rem; font-weight:700; }
+.program-number { color:var(--accent2); font-size:.78rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+.copy { padding:7px 11px; cursor:pointer; font-size:.8rem; }
+.copy:hover, .tab:hover { filter:brightness(1.15); }
+pre {
+  margin:0; padding:18px; overflow-x:auto;
+  color:#dce6ff; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size:4; white-space:pre;
+}
+[hidden] { display:none !important; }
+.empty { color:var(--muted); text-align:center; padding:32px; border:1px dashed var(--line); border-radius:14px; }
+footer { color:var(--muted); text-align:center; padding: 0 16px 28px; font-size:.8rem; }
+@media (max-width:600px) {
+  header { padding-top:25px; }
+  .program-head { padding:13px; }
+  pre { padding:14px; font-size:12px; }
+  .toolbar { align-items:stretch; }
+  .tabs { width:100%; }
+  .tab { flex:1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Practical programs</div>
+    <h1>C &amp; Java Programs</h1>
+    <p class="subtitle">Experiments 1–5 in each language</p>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Programming language">
+        <button class="tab active" id="cTab" role="tab" aria-selected="true" aria-controls="cPrograms">C Programs</button>
+        <button class="tab" id="javaTab" role="tab" aria-selected="false" aria-controls="javaPrograms">Java Programs</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search programs..." aria-label="Search programs">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="cPrograms" aria-labelledby="cHeading">
+    <div class="section-heading"><h2 id="cHeading">C Experiments</h2><span class="count">5 programs</span></div>
+
+    <article class="program" data-search="c experiment 1 register transfer simulation registers">
+      <div class="program-head"><div><div class="program-number">C · Experiment 1</div><h3 class="program-title">Register Transfer Simulation</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int R0 = 0, R1 = 0, R2 = 0, R3 = 0;
+    int choice;
+
+    while (1)
+    {
+        printf("\n==== Register Transfer Simulation ====\n");
+        printf("1. Load Value into Register\n");
+        printf("2. Transfer R1 -&gt; R2\n");
+        printf("3. Transfer R2 -&gt; R3\n");
+        printf("4. Transfer R3 -&gt; R0\n");
+        printf("5. Display Registers\n");
+        printf("6. Exit\n");
+        printf("Enter your choice:");
+        scanf("%d", &amp;choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter value for R1:");
+                scanf("%d", &amp;R1);
+                break;
+
+            case 2:
+                R2 = R1;
+                printf("Transferred: R1 -&gt; R2\n");
+                break;
+
+            case 3:
+                R3 = R2;
+                printf("Transferred: R2 -&gt; R3\n");
+                break;
+
+            case 4:
+                R0 = R3;
+                printf("Transferred: R3 -&gt; R0\n");
+                break;
+
+            case 5:
+                printf("\nRegister Values:\n");
+                printf("R0 = %d\n", R0);
+                printf("R1 = %d\n", R1);
+                printf("R2 = %d\n", R2);
+                printf("R3 = %d\n", R3);
+                break;
+
+            case 6:
+                printf("Exiting...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice:\n");
+        }
+    }
+
+    return 0;
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="c experiment 2 register operations arithmetic add subtract increment decrement">
+      <div class="program-head"><div><div class="program-number">C · Experiment 2</div><h3 class="program-title">Register Operations</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int Ax, Bx, Cx;
+
+    printf("Enter value for A:");
+    scanf("%d", &amp;Ax);
+
+    printf("Enter value for B:");
+    scanf("%d", &amp;Bx);
+
+    printf("Initial value:\n");
+    printf("Ax = %d\n", Ax);
+    printf("Bx = %d\n", Bx);
+
+    Cx = Ax;
+    printf("Register transfer: Cx = Ax\n");
+    printf("Cx = %d\n", Cx);
+
+    Ax = Ax + Bx;
+    printf("After ADD(Ax+Bx): Ax = %d\n", Ax);
+
+    Ax = Ax - 2;
+    printf("After SUB(Ax-2): Ax = %d\n", Ax);
+
+    Ax++;
+    printf("After INC: Ax = %d\n", Ax);
+
+    Bx--;
+    printf("After DEC: Bx = %d\n", Bx);
+
+    return 0;
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="c experiment 3 simple instruction cycle simulation add sub mov fetch decode execute">
+      <div class="program-head"><div><div class="program-number">C · Experiment 3</div><h3 class="program-title">Simple Instruction Cycle Simulation</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main()
+{
+    int A, B;
+    char instruction[10];
+
+    printf("Simple Instruction Cycle Simulation\n");
+    printf("Enter value of A:");
+    scanf("%d", &amp;A);
+
+    printf("Enter value of B:");
+    scanf("%d", &amp;B);
+
+    printf("Enter instruction (ADD,SUB,MOV):");
+    scanf("%s", instruction);
+
+    printf("Fetch: %s\n", instruction);
+    printf("Decode: Instruction Decoded\n");
+
+    if (strcmp(instruction, "ADD") == 0)
+    {
+        A = A + B;
+        printf("Execute: A = %d\n", A);
+    }
+    else if (strcmp(instruction, "SUB") == 0)
+    {
+        A = A - B;
+        printf("Execute: A = %d\n", A);
+    }
+    else if (strcmp(instruction, "MOV") == 0)
+    {
+        A = B;
+        printf("Execute: A = %d\n", A);
+    }
+    else
+    {
+        printf("Invalid Instruction:\n");
+    }
+
+    return 0;
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="c experiment 4 addressing modes immediate register direct indexed array">
+      <div class="program-head"><div><div class="program-number">C · Experiment 4</div><h3 class="program-title">Addressing Modes</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, c;
+    int arr[5];
+    int i;
+
+    printf("Enter value for Immediate Addressing (a): ");
+    scanf("%d", &amp;a);
+
+    printf("Enter value for Register Addressing (b): ");
+    scanf("%d", &amp;b);
+
+    printf("Enter 5 array elements:");
+    for (i = 0; i &lt; 5; i++)
+    {
+        scanf("%d", &amp;arr[i]);
+    }
+
+    printf("Enter index(0-4):");
+    scanf("%d", &amp;i);
+
+    c = a;
+
+    printf("Immediate Addressing: a = %d\n", a);
+    printf("Register Addressing: b = %d\n", b);
+    printf("Direct Addressing: c = %d\n", c);
+
+    if (i &gt;= 0 &amp;&amp; i &lt; 5)
+        printf("Indexed Addressing: arr[%d] = %d\n", i, arr[i]);
+    else
+        printf("Invalid index!\n");
+
+    return 0;
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="c experiment 5 addition user defined function">
+      <div class="program-head"><div><div class="program-number">C · Experiment 5</div><h3 class="program-title">Addition Using a Function</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int addition(int a, int b)
+{
+    int sum;
+    sum = a + b;
+    return sum;
+}
+
+int main()
+{
+    int num1, num2, result;
+
+    printf("Enter first number:");
+    scanf("%d", &amp;num1);
+
+    printf("Enter second number:");
+    scanf("%d", &amp;num2);
+
+    result = addition(num1, num2);
+
+    printf("First Number: %d\n", num1);
+    printf("Second Number: %d\n", num2);
+    printf("Sum = %d\n", result);
+
+    return 0;
+}</code></pre>
+    </article>
+    <div class="empty" id="cEmpty" hidden>No matching C programs.</div>
+  </section>
+
+  <section id="javaPrograms" aria-labelledby="javaHeading" hidden>
+    <div class="section-heading"><h2 id="javaHeading">Java Programs</h2><span class="count">5 programs</span></div>
+
+    <article class="program" data-search="java experiment 1 fibonacci series">
+      <div class="program-head"><div><div class="program-number">Java · Experiment 1</div><h3 class="program-title">Fibonacci Series</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>import java.util.*;
+
+class fib
+{
+    public static void main(String args[])
+    {
+        int n, i, a = 0, b = 1, c;
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a number:");
+        n = sc.nextInt();
+
+        System.out.println("Fibonacci series are:");
+
+        for (i = 1; i &lt;= n; i++)
+        {
+            System.out.print(a + " ");
+            c = a + b;
+            a = b;
+            b = c;
+        }
+    }
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="java experiment 2 matrix multiplication two matrices">
+      <div class="program-head"><div><div class="program-number">Java · Experiment 2</div><h3 class="program-title">Matrix Multiplication</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>import java.util.*;
+
+class Matrix
+{
+    public static void main(String[] args)
+    {
+        int r, c, i, j, k;
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter no. of rows:");
+        r = sc.nextInt();
+
+        System.out.println("Enter no. of columns:");
+        c = sc.nextInt();
+
+        int Mat1[][] = new int[r][c];
+        int Mat2[][] = new int[r][c];
+        int res[][] = new int[r][c];
+
+        System.out.println("Enter first Matrix elements:");
+        for (i = 0; i &lt; r; i++)
+        {
+            for (j = 0; j &lt; c; j++)
+            {
+                Mat1[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("Enter second matrix elements:");
+        for (i = 0; i &lt; r; i++)
+        {
+            for (j = 0; j &lt; c; j++)
+            {
+                Mat2[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("Matrix Multiplication is:");
+        for (i = 0; i &lt; r; i++)
+        {
+            for (j = 0; j &lt; c; j++)
+            {
+                res[i][j] = 0;
+                for (k = 0; k &lt; c; k++)
+                {
+                    res[i][j] = Mat1[i][k] * Mat2[k][j];
+                }
+            }
+        }
+
+        System.out.println("Multiplication of 2 Matrix");
+        for (i = 0; i &lt; r; i++)
+        {
+            for (j = 0; j &lt; c; j++)
+            {
+                System.out.print(res[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="java experiment 3 sorting names ascending order">
+      <div class="program-head"><div><div class="program-number">Java · Experiment 3</div><h3 class="program-title">Sorting Names in Ascending Order</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>import java.util.*;
+
+class Sorting
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter no. of names to sort:");
+        int n = sc.nextInt();
+
+        String names[] = new String[n];
+
+        System.out.println("Enter names of String:");
+        for (int i = 0; i &lt; n; i++)
+        {
+            names[i] = sc.next();
+        }
+
+        for (int i = 0; i &lt; n - 1; i++)
+        {
+            for (int j = i; j &lt; n; j++)
+            {
+                if (names[i].compareTo(names[j]) &gt; 0)
+                {
+                    String temp = names[i];
+                    names[i] = names[j];
+                    names[j] = temp;
+                }
+            }
+        }
+
+        System.out.println("sorted names are in ascending order:");
+
+        for (int i = 0; i &lt; n; i++)
+        {
+            System.out.println(names[i]);
+        }
+    }
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="java experiment 4 rectangle attribute method perimeter area">
+      <div class="program-head"><div><div class="program-number">Java · Experiment 4</div><h3 class="program-title">Rectangle – Attribute Method</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>import java.util.*;
+
+class Rectangle
+{
+    int length;
+    int width;
+
+    Rectangle(int length, int width)
+    {
+        this.length = length;
+        this.width = width;
+    }
+
+    int perimeter()
+    {
+        return 2 * (length + width);
+    }
+
+    int area()
+    {
+        return length + width;
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter the length of rectangle:");
+        int length = sc.nextInt();
+
+        System.out.println("Enter the width of rectangle:");
+        int width = sc.nextInt();
+
+        Rectangle r = new Rectangle(length, width);
+
+        System.out.println("Perimeter: " + r.perimeter());
+        System.out.println("Area: " + r.area());
+    }
+}</code></pre>
+    </article>
+
+    <article class="program" data-search="java experiment 5 method overloading area square rectangle circle triangle">
+      <div class="program-head"><div><div class="program-number">Java · Experiment 5</div><h3 class="program-title">Method Overloading</h3></div><button class="copy" type="button">Copy code</button></div>
+<pre><code>class Overloading
+{
+    void area(float x)
+    {
+        System.out.println("The area of the square is" + Math.pow(x, 2) + "sq.units");
+    }
+
+    void area(float x, float y)
+    {
+        System.out.println("The area of the rectangle is" + x * y + "sq.units");
+    }
+
+    void area(double x)
+    {
+        double z = 3.14 * x * x;
+        System.out.println("The area of the circle is" + z + "sq.units");
+    }
+
+    void area(float x, float y, float z)
+    {
+        float s = (x + y + z) / 2;
+        float k = s * (s - x) * (s - y) * (s - z);
+        System.out.println("The area of triangle is" + Math.sqrt(k) + "sq.units");
+    }
+}
+
+class Methodoverload
+{
+    public static void main(String[] args)
+    {
+        Overloading o = new Overloading();
+
+        o.area(10.0f);
+        o.area(10.0f, 5.0f);
+        o.area(10.0d);
+        o.area(5.0f, 4.0f, 3.0f);
+    }
+}</code></pre>
+    </article>
+    <div class="empty" id="javaEmpty" hidden>No matching Java programs.</div>
+  </section>
+</main>
+
+<footer>All 10 practical programs · Single offline HTML page</footer>
+<script>
+const cTab = document.getElementById('cTab');
+const javaTab = document.getElementById('javaTab');
+const cSection = document.getElementById('cPrograms');
+const javaSection = document.getElementById('javaPrograms');
+const search = document.getElementById('search');
+
+function showLanguage(language) {
+  const isC = language === 'c';
+  cSection.hidden = !isC;
+  javaSection.hidden = isC;
+  cTab.classList.toggle('active', isC);
+  javaTab.classList.toggle('active', !isC);
+  cTab.setAttribute('aria-selected', String(isC));
+  javaTab.setAttribute('aria-selected', String(!isC));
+  filterPrograms();
+}
+cTab.addEventListener('click', () => showLanguage('c'));
+javaTab.addEventListener('click', () => showLanguage('java'));
+
+function filterPrograms() {
+  const activeSection = cSection.hidden ? javaSection : cSection;
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  activeSection.querySelectorAll('.program').forEach(card => {
+    const match = !query || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(query);
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  const empty = activeSection.querySelector('.empty');
+  empty.hidden = visible !== 0;
+}
+search.addEventListener('input', filterPrograms);
+
+document.querySelectorAll('.copy').forEach(button => {
+  button.addEventListener('click', async () => {
+    const code = button.closest('.program').querySelector('code').innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Copied!';
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = code;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+      button.textContent = 'Copied!';
+    }
+    setTimeout(() => button.textContent = 'Copy code', 1400);
+  });
+});
+</script>
+</body>
+</html>
