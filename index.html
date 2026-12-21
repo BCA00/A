@@ -1,51 +1,208 @@
 
-    <div class="empty" id="javaEmpty" hidden>No matching Java programs.</div>
-  </section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Downloads</title>
 
-  <!-- Document Downloads -->
-  <section style="margin-top:38px;">
-    <div class="section-heading">
-      <h2>Document Downloads</h2>
-      <span class="count">Available files</span>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #121a2d;
+  --text: #edf2ff;
+  --muted: #9aa8c4;
+  --line: rgba(180, 198, 235, .14);
+  --accent: #8b9cff;
+  --accent2: #65dfc2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 8% -10%, rgba(100,120,255,.18), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgba(60,210,180,.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  padding: 34px 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner, main {
+  width: min(900px, calc(100% - 32px));
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 7px 0 5px;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -.04em;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0;
+}
+
+main { padding: 30px 0 56px; }
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.count {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.download-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0,0,0,.14);
+}
+
+.download-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+}
+
+.file-type {
+  color: var(--accent2);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.file-title {
+  margin: 3px 0 0;
+  font-size: 1rem;
+}
+
+.download-button {
+  display: inline-block;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.045);
+  color: var(--text);
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.download-button:hover {
+  background: var(--accent);
+  color: #10152b;
+}
+
+footer {
+  color: var(--muted);
+  text-align: center;
+  padding: 0 16px 28px;
+  font-size: .8rem;
+}
+
+@media (max-width:600px) {
+  header { padding-top: 25px; }
+  .download-head { padding: 13px; }
+  .download-button { font-size: .75rem; padding: 7px 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Document Library</div>
+    <h1>Document Downloads</h1>
+    <p class="subtitle">Download your documents and presentations</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="section-heading">
+    <h2>Available Documents</h2>
+    <span class="count">3 files</span>
+  </div>
+
+  <article class="download-card">
+    <div class="download-head">
+      <div>
+        <div class="file-type">DOCX Document</div>
+        <h3 class="file-title">College Timetable</h3>
+      </div>
+      <a class="download-button"
+         href="downloads/timetable.docx" download>
+        Download ↓
+      </a>
     </div>
+  </article>
 
-    <article class="program">
-      <div class="program-head">
-        <div>
-          <div class="program-number">DOCX</div>
-          <h3 class="program-title">College Timetable</h3>
-        </div>
-        <a href="downloads/timetable.docx" download
-           style="color:var(--accent2);text-decoration:none;">
-          Download ↓
-        </a>
+  <article class="download-card">
+    <div class="download-head">
+      <div>
+        <div class="file-type">DOCX Document</div>
+        <h3 class="file-title">Resume</h3>
       </div>
-    </article>
+      <a class="download-button"
+         href="downloads/resume.docx" download>
+        Download ↓
+      </a>
+    </div>
+  </article>
 
-    <article class="program">
-      <div class="program-head">
-        <div>
-          <div class="program-number">DOCX</div>
-          <h3 class="program-title">Resume</h3>
-        </div>
-        <a href="downloads/resume.docx" download
-           style="color:var(--accent2);text-decoration:none;">
-          Download ↓
-        </a>
+  <article class="download-card">
+    <div class="download-head">
+      <div>
+        <div class="file-type">PPTX Presentation</div>
+        <h3 class="file-title">Cloud Computing</h3>
       </div>
-    </article>
+      <a class="download-button"
+         href="downloads/cloud-computing.pptx" download>
+        Download ↓
+      </a>
+    </div>
+  </article>
 
-    <article class="program">
-      <div class="program-head">
-        <div>
-          <div class="program-number">PPTX</div>
-          <h3 class="program-title">Cloud Computing Presentation</h3>
-        </div>
-        <a href="downloads/cloud-computing.pptx" download
-           style="color:var(--accent2);text-decoration:none;">
-          Download ↓
-        </a>
-      </div>
-    </article>
-  </section>
 </main>
+
+<footer>
+  Document Library · Powered by GitHub Pages
+</footer>
+
+</body>
+</html>
